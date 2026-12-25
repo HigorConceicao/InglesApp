@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito Variable", "Nunito", ui-rounded, system-ui, -apple-system, sans-serif;
+  --color-brand: #7c5cff;
+  --color-brand-dark: #5b3df5;
+  --color-brand-soft: var(--brand-soft);
+  --color-ok: #16c47f;
+  --color-ok-dark: #0ea36a;
+  --color-bad: #ff5a6e;
+  --color-flame: #ff9628;
+  --color-gold: #ffc531;
+  --color-sky: #2fb4ff;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+}
+
+:root {
+  --bg: #f6f4ff;
+  --card: #ffffff;
+  --ink: #1d1838;
+  --mute: #7a7596;
+  --line: #e7e3f7;
+  --brand-soft: #efeaff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121022;
+    --card: #1d1a33;
+    --ink: #f1eeff;
+    --mute: #9e98bd;
+    --line: #2e2a4a;
+    --brand-soft: #2a2350;
+    color-scheme: dark;
+  }
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button { cursor: pointer; font: inherit; }
+input, textarea { font: inherit; }
+
+/* chunky 3D buttons, common in learning apps */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 16px; font-weight: 800; letter-spacing: .02em;
+  padding: .85rem 1.2rem; min-height: 52px;
+  transition: transform .06s, box-shadow .06s, filter .15s;
+  user-select: none;
+}
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--shade) !important; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { --shade: var(--color-brand-dark); background: var(--color-brand); color: #fff; box-shadow: 0 4px 0 var(--shade); }
+.btn-ok { --shade: var(--color-ok-dark); background: var(--color-ok); color: #fff; box-shadow: 0 4px 0 var(--shade); }
+.btn-ghost { --shade: var(--line); background: var(--card); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--shade); }
+.btn-bad { --shade: #d93a50; background: var(--color-bad); color: #fff; box-shadow: 0 4px 0 var(--shade); }
+
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 22px; }
+
+.w { border-radius: 6px; padding: 0 1px; cursor: pointer; transition: background .15s; }
+.w:hover { background: var(--brand-soft); }
+.w.on { background: color-mix(in srgb, var(--color-brand) 25%, transparent); }
+.w.saved { text-decoration: underline 2px; text-decoration-color: color-mix(in srgb, var(--color-brand) 55%, transparent); text-underline-offset: 4px; }
+
+.safe-b { padding-bottom: max(env(safe-area-inset-bottom), 10px); }
+.safe-t { padding-top: env(safe-area-inset-top); }
+
+@keyframes pop { 0% { transform: scale(.9); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes up { from { transform: translateY(100%) } to { transform: translateY(0) } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand) 45%, transparent) } 100% { box-shadow: 0 0 0 16px transparent } }
+@keyframes bob { 0%,100% { transform: translate(-50%, 0) } 50% { transform: translate(-50%, -4px) } }
+.anim-pop { animation: pop .18s ease-out; }
+.anim-up { animation: up .22s cubic-bezier(.2,.8,.2,1); }
+.pulse { animation: pulse-ring 1.6s infinite; }
+.bob { animation: bob 1.6s ease-in-out infinite; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) { .pulse, .bob, .anim-pop, .anim-up { animation: none; } }
